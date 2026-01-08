@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>MasterData | Dịch vụ xử lý data SPSS - AMOS - SmartPLS</title>
+  <meta name="description" content="MasterData cung cấp dịch vụ xử lý dữ liệu SPSS, AMOS, SmartPLS: làm sạch dữ liệu, Cronbach’s Alpha, EFA, CFA/SEM, hồi quy, trung gian, điều tiết. Uy tín - nhanh chóng - chất lượng." />
+
+  <style>
+    :root{
+      --bg-0:#f7fbff;
+      --bg-1:#eef6ff;
+      --card:#ffffff;
+      --text:#0b1b33;
+      --muted:#4a5a76;
+
+      --line: rgba(11,27,51,.10);
+
+      --brand-900:#0f3e8a;
+      --brand-700:#1d6fe3;
+      --brand-500:#2aa7ff;
+
+      --shadow: 0 18px 50px rgba(15,62,138,.14);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{ scroll-behavior:smooth; }
+
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 12% 0%, rgba(29,111,227,.18), transparent 60%),
+        radial-gradient(700px 420px at 88% 6%, rgba(42,167,255,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1));
+      line-height:1.55;
+      background-position: 0 0, 0 0, 0 0;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1120px; margin:0 auto; padding:0 20px}
+
+    header{
+      position:sticky; top:0; z-index:50;
+      background: rgba(247,251,255,.80);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:12px 0;
+    }
+
+    .brand{ display:flex; align-items:center; gap:12px; min-width:240px; }
+    .brand img{ height:42px; width:auto; display:block; }
+    .brand .sub{ font-size:12px; font-weight:750; color:var(--muted); margin-top:2px; }
+
+    .links{
+      display:flex; gap:18px; flex-wrap:wrap;
+      align-items:center; justify-content:flex-end
+    }
+    .links a{color:var(--muted); font-weight:800; font-size:14px; position:relative}
+    .links a:hover{color:var(--brand-900)}
+
+    /* ===== DROPDOWN ===== */
+    .nav-dropdown{ position:relative; display:inline-flex; align-items:center; }
+    .nav-dropdown > a{
+      color:var(--muted);
+      font-weight:800;
+      font-size:14px;
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 2px;
+    }
+    .nav-dropdown > a:hover{color:var(--brand-900)}
+    .caret{ font-size:12px; line-height:1; opacity:.85; transform: translateY(1px); }
+
+    .dropdown-menu{
+      position:absolute;
+      top: calc(100% + 10px);
+      left:0;
+      min-width: 320px;
+      background:#fff;
+      border:1px solid rgba(11,27,51,.08);
+      border-radius:16px;
+      box-shadow: 0 24px 70px rgba(15,62,138,.18);
+      padding:10px 0;
+      z-index:999;
+
+      opacity:0;
+      visibility:hidden;
+      transform: translateY(10px);
+      transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+    @media (hover:hover) and (pointer:fine){
+      .nav-dropdown:hover .dropdown-menu{
+        opacity:1;
+        visibility:visible;
+        transform: translateY(0);
+      }
+    }
+    .nav-dropdown.is-open .dropdown-menu{
+      opacity:1;
+      visibility:visible;
+      transform: translateY(0);
+    }
+    .dropdown-menu::before{
+      content:"";
+      position:absolute;
+      top:-12px; left:0;
+      width:100%; height:12px;
+    }
+    .dropdown-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 16px;
+      font-weight:800;
+      font-size:14px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .dropdown-item:hover{
+      color:var(--brand-900);
+      background: rgba(29,111,227,.08);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--brand-900);
+      font-weight:900;
+      box-shadow: 0 10px 25px rgba(15,62,138,.08);
+      cursor:pointer;
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .btn:hover{transform: translateY(-2px)}
+    .btn.primary{
+      border:0;
+      color:#fff;
+      background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+      box-shadow: 0 18px 45px rgba(29,111,227,.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn.small{padding:10px 12px; border-radius:14px; font-size:14px}
+    .btn.primary::after{
+      content:"";
+      position:absolute;
+      top:-40%;
+      left:-30%;
+      width:40%;
+      height:180%;
+      transform: rotate(20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.40), transparent);
+      animation: shimmer 2.8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes shimmer{
+      0%{ left:-40%; opacity:0; }
+      20%{ opacity:.35; }
+      50%{ opacity:.35; }
+      100%{ left:120%; opacity:0; }
+    }
+
+    .hero{padding:56px 0 22px}
+    .grid{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .links{display:none}
+      .brand{min-width:auto}
+    }
+
+    h1{font-size:44px; line-height:1.12; margin:0 0 10px}
+    @media (max-width: 520px){ h1{font-size:34px} }
+
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 22px}
+    .badge{
+      padding:8px 10px; border:1px solid var(--line); border-radius:999px;
+      background: rgba(255,255,255,.78);
+      color:var(--brand-900);
+      font-weight:900; font-size:12px;
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 24px 70px rgba(15,62,138,.18);
+    }
+    .card.pad{padding:18px}
+
+    .kpis{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-top:16px}
+    .kpi{
+      padding:14px; border-radius:16px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.75));
+    }
+    .kpi b{display:block; font-size:18px; color:var(--brand-900)}
+    .kpi span{color:var(--muted); font-size:12px; font-weight:850}
+
+    .section{padding:34px 0}
+    .section h2{font-size:24px; margin:0 0 12px; color:var(--brand-900)}
+    .section p{color:var(--muted); margin:0 0 16px}
+
+    /* ===== SERVICES GRID (5 items) ===== */
+    .service-grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .service-grid{grid-template-columns:1fr}
+    }
+
+    .feature{padding:16px}
+    .feature h3{margin:0 0 6px; font-size:16px; color:var(--brand-900)}
+    .feature p{margin:0; color:var(--muted); font-size:14px}
+
+    .steps{display:grid; grid-template-columns: repeat(4, 1fr); gap:12px}
+    @media (max-width: 900px){ .steps{grid-template-columns:1fr} }
+    .step{padding:16px}
+    .step b{
+      display:inline-flex; width:30px; height:30px; border-radius:12px;
+      align-items:center; justify-content:center;
+      background: rgba(29,111,227,.10);
+      border:1px solid rgba(29,111,227,.25);
+      color:var(--brand-900);
+      margin-bottom:10px;
+      font-weight:950;
+    }
+
+    /* ===== PRICING (ALL SERVICES) ===== */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 1100px){ .pricing{grid-template-columns: repeat(2, 1fr)} }
+    @media (max-width: 700px){ .pricing{grid-template-columns: 1fr} }
+
+    .price{padding:18px; position:relative}
+    .tag{
+      position:absolute; top:14px; right:14px;
+      font-size:12px; font-weight:950;
+      color:#fff;
+      background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+      padding:6px 10px; border-radius:999px;
+    }
+    .price h3{margin:0 0 6px; color:var(--brand-900)}
+    .money{font-size:28px; font-weight:1000; margin:8px 0; color:var(--brand-900)}
+    ul{margin:10px 0 0 18px; color:var(--muted)}
+    li{margin:6px 0}
+
+    .ribbon{
+      margin-top:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 12px;
+      border-radius:14px;
+      color:#fff;
+      background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+      font-weight:950;
+      letter-spacing:.2px;
+    }
+
+    .faq{display:grid; grid-template-columns: 1fr 1fr; gap:14px}
+    @media (max-width: 900px){ .faq{grid-template-columns:1fr} }
+    details{
+      padding:14px; border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.85)
+    }
+    summary{cursor:pointer; font-weight:950; color:var(--brand-900)}
+    details p{margin:10px 0 0; color:var(--muted)}
+
+    form{display:grid; gap:10px}
+    input, textarea{
+      width:100%; padding:12px 12px; border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(247,251,255,.9);
+      color:var(--text);
+      outline:none;
+      transition: box-shadow .18s ease, border-color .18s ease;
+    }
+    input:focus, textarea:focus{
+      border-color: rgba(29,111,227,.35);
+      box-shadow: 0 0 0 4px rgba(29,111,227,.12);
+    }
+    textarea{min-height:110px; resize:vertical}
+
+    footer{
+      padding:22px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+
+    .inline{display:flex; gap:10px; flex-wrap:wrap}
+    .note{font-size:12px; color:var(--muted); line-height:1.55}
+    .note strong{color:var(--brand-900)}
+    .toast{
+      position: fixed; right: 16px; bottom: 16px;
+      padding: 12px 14px; border-radius: 16px; z-index: 99;
+      background:#fff; border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      display:none;
+      color:var(--brand-900);
+      font-weight:900;
+    }
+    .logo-fallback{ font-weight:1000; letter-spacing:.2px; color: var(--brand-900); }
+
+    .reveal{
+      opacity:0;
+      transform: translateY(16px);
+      filter: blur(2px);
+      transition: opacity .65s ease, transform .65s ease, filter .65s ease;
+      will-change: opacity, transform, filter;
+    }
+    .reveal.is-visible{
+      opacity:1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .links a.active{ color: var(--brand-900); }
+    .links a.active::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:-10px;
+      width:100%;
+      height:3px;
+      border-radius:999px;
+      background: linear-gradient(135deg, var(--brand-700), var(--brand-500));
+    }
+
+    /* ===== Fix scroll offset for sticky header ===== */
+    section[id]{ scroll-margin-top: 92px; }
+    .card[id]{ scroll-margin-top: 92px; }
+
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <img src="logo-masterdata.png" alt="MasterData"
+               onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+          <div>
+            <div id="logoFallback" class="logo-fallback" style="display:none">MasterData</div>
+            <div class="sub">Dịch vụ xử lý data SPSS • AMOS • SmartPLS</div>
+          </div>
+        </div>
+
+        <nav class="links" aria-label="Điều hướng">
+          <div class="nav-dropdown" id="navDropdown">
+            <a href="#dichvu" id="dropdownToggle" aria-haspopup="true" aria-expanded="false">
+              Dịch vụ <span class="caret">▾</span>
+            </a>
+            <div class="dropdown-menu" role="menu" aria-label="Menu dịch vụ">
+              <a class="dropdown-item" href="#dv-xuly" role="menuitem">Xử lý số liệu SPSS - AMOS - SMARTPLS - STATA - EVIEW</a>
+              <a class="dropdown-item" href="#dv-viet" role="menuitem">Viết khoá luận tốt nghiệp/ NCKH</a>
+              <a class="dropdown-item" href="#dv-form" role="menuitem">Điền form tự động</a>
+              <a class="dropdown-item" href="#dv-ai" role="menuitem">Chỉnh sửa AI, đạo văn</a>
+              <a class="dropdown-item" href="#dv-noidung" role="menuitem">Chỉnh sửa nội dung</a>
+            </div>
+          </div>
+
+          <a href="#quytrinh">Quy trình</a>
+          <a href="#banggia">Bảng giá</a>
+          <a href="#faq">FAQ</a>
+          <a href="#lienhe" class="btn small">Liên hệ</a>
+        </nav>
+
+        <a class="btn primary small" href="#lienhe">Nhận tư vấn</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="grid">
+          <div>
+            <div class="ribbon">Xử lý uy tín • nhanh chóng • chất lượng</div>
+            <h1>MasterData hỗ trợ xử lý dữ liệu và viết diễn giải theo chuẩn luận văn</h1>
+            <p class="lead">
+              Làm sạch dữ liệu, Cronbach’s Alpha, EFA, CFA/SEM (AMOS), PLS-SEM (SmartPLS), hồi quy, trung gian, điều tiết.
+              Có bảng kết quả và diễn giải theo đúng cấu trúc Chương 4–5.
+            </p>
+
+            <div class="badges">
+              <div class="badge">Giao nhanh</div>
+              <div class="badge">Bảng biểu rõ ràng</div>
+              <div class="badge">Diễn giải mạch lạc</div>
+              <div class="badge">Hỗ trợ chỉnh theo góp ý GVHD</div>
+            </div>
+
+            <div class="inline">
+              <a class="btn primary" href="#lienhe">Gửi dữ liệu để báo giá</a>
+              <a class="btn" href="#banggia">Xem bảng giá</a>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi"><b>SPSS</b><span>400k (tham khảo)</span></div>
+              <div class="kpi"><b>SmartPLS</b><span>600k (tham khảo)</span></div>
+              <div class="kpi"><b>AMOS</b><span>700k (tham khảo)</span></div>
+            </div>
+          </div>
+
+          <div class="card pad" id="lienhe">
+            <h2 style="margin:0 0 6px">Nhận tư vấn và báo giá</h2>
+            <p style="margin:0 0 14px; color:var(--muted)">
+              Điền thông tin. Web sẽ tạo sẵn nội dung tin nhắn để bạn copy và gửi qua Zalo/Email.
+            </p>
+
+            <form id="contactForm">
+              <input name="name" placeholder="Họ tên" required />
+              <input name="phone" placeholder="Số điện thoại / Zalo" required inputmode="tel" />
+              <input name="email" type="email" placeholder="Email (không bắt buộc)" />
+              <textarea name="message" placeholder="Nội dung cần hỗ trợ (VD: SPSS, AMOS, SmartPLS, Stata, viết KLTN...)"></textarea>
+              <button class="btn primary" type="submit">Tạo nội dung nhắn tin</button>
+              <div class="note">
+                Gợi ý: Nêu rõ cỡ mẫu, số biến, phần mềm cần chạy và yêu cầu viết diễn giải để báo giá nhanh hơn.
+              </div>
+            </form>
+
+            <div class="inline" style="margin-top:10px">
+              <a class="btn" id="copyBtn" href="#" role="button">Copy nội dung</a>
+              <a class="btn" id="zaloBtn" href="https://zalo.me/" role="button" rel="nofollow">Mở Zalo</a>
+              <a class="btn" id="mailBtn" href="#" role="button">Gửi Email</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DỊCH VỤ (ĐỒNG BỘ 5 MỤC VỚI DROPDOWN) ===== -->
+    <section class="section" id="dichvu">
+      <div class="container">
+        <h2>Dịch vụ</h2>
+        <p>Chọn theo gói hoặc theo từng phần. Làm đúng yêu cầu trường và hỗ trợ chỉnh theo góp ý GVHD.</p>
+
+        <div class="service-grid">
+          <div class="card feature" id="dv-xuly">
+            <h3>Xử lý số liệu SPSS - AMOS - SmartPLS - Stata - EViews</h3>
+            <p>
+              Làm sạch dữ liệu, mã hoá thang đo, thống kê mô tả, kiểm định thang đo, CFA/SEM, PLS-SEM,
+              hồi quy, trung gian, điều tiết. Xuất bảng kết quả và file dự án nếu cần.
+            </p>
+          </div>
+
+          <div class="card feature" id="dv-viet">
+            <h3>Viết khoá luận tốt nghiệp và NCKH</h3>
+            <p>
+              Hỗ trợ viết/hoàn thiện theo đề cương: phương pháp, kết quả, thảo luận, hàm ý, kết luận.
+              Diễn giải theo chuẩn Chương 4–5 và chỉnh theo mẫu trình bày của trường.
+            </p>
+          </div>
+
+          <div class="card feature" id="dv-form">
+            <h3>Điền form tự động</h3>
+            <p>
+              Điền form theo số mẫu, theo danh sách dữ liệu (form khảo sát, biểu mẫu lặp lại, nhập liệu).
+              Tối ưu tốc độ và giảm lỗi nhập tay.
+            </p>
+          </div>
+
+          <div class="card feature" id="dv-ai">
+            <h3>Chỉnh sửa AI, đạo văn</h3>
+            <p>
+              Biên tập giảm trùng lặp, tăng mạch lạc và chuẩn văn phong học thuật. Giữ đúng ý, đúng logic,
+              chuẩn hoá thuật ngữ và cách trình bày.
+            </p>
+          </div>
+
+          <div class="card feature" id="dv-noidung">
+            <h3>Chỉnh sửa nội dung</h3>
+            <p>
+              Rà soát bố cục, tính nhất quán, lỗi trình bày, bảng biểu và chuẩn hoá tài liệu tham khảo.
+              Phù hợp cho luận văn, báo cáo, bài NCKH trước khi nộp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quytrinh">
+      <div class="container">
+        <h2>Quy trình làm việc</h2>
+        <p>Đơn giản, dễ phối hợp và kiểm soát chất lượng.</p>
+
+        <div class="steps">
+          <div class="card step">
+            <b>1</b>
+            <div style="font-weight:1000; color:var(--brand-900)">Nhận đề tài và dữ liệu</div>
+            <div style="color:var(--muted); font-size:14px">File SPSS/Excel + mô hình + giả thuyết + danh sách biến.</div>
+          </div>
+          <div class="card step">
+            <b>2</b>
+            <div style="font-weight:1000; color:var(--brand-900)">Kiểm tra và đề xuất</div>
+            <div style="color:var(--muted); font-size:14px">Chốt kỹ thuật phù hợp (EFA/CFA/SEM/PLS/Regression).</div>
+          </div>
+          <div class="card step">
+            <b>3</b>
+            <div style="font-weight:1000; color:var(--brand-900)">Thực hiện phân tích</div>
+            <div style="color:var(--muted); font-size:14px">Xuất bảng kết quả, file dự án (nếu cần).</div>
+          </div>
+          <div class="card step">
+            <b>4</b>
+            <div style="font-weight:1000; color:var(--brand-900)">Viết diễn giải</div>
+            <div style="color:var(--muted); font-size:14px">Viết chương kết quả, thảo luận, hàm ý.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BẢNG GIÁ (BỔ SUNG ĐỦ CÁC DỊCH VỤ) ===== -->
+    <section class="section" id="banggia">
+      <div class="container">
+        <h2>Bảng giá tham khảo</h2>
+        <p>Giá theo từng dịch vụ. Có thể báo giá chi tiết theo đề tài, cỡ mẫu, số biến và mức độ viết diễn giải.</p>
+
+        <div class="pricing">
+          <!-- Xử lý số liệu theo phần mềm -->
+          <div class="card price">
+            <h3>SPSS</h3>
+            <div class="money">400k</div>
+            <div style="color:var(--muted); font-weight:900">Xử lý số liệu SPSS</div>
+            <ul>
+              <li>Làm sạch dữ liệu cơ bản, mã hoá thang đo</li>
+              <li>Cronbach’s Alpha, EFA, thống kê mô tả</li>
+              <li>Xuất bảng kết quả theo mẫu</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+
+          <div class="card price">
+            <h3>SmartPLS</h3>
+            <div class="money">600k</div>
+            <div style="color:var(--muted); font-weight:900">PLS-SEM (SmartPLS)</div>
+            <ul>
+              <li>CR, AVE, outer loadings, HTMT (nếu cần)</li>
+              <li>Path, R², f², Q², Bootstrapping</li>
+              <li>Kết luận giả thuyết</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+
+          <div class="card price">
+            <div class="tag">Phổ biến</div>
+            <h3>AMOS</h3>
+            <div class="money">700k</div>
+            <div style="color:var(--muted); font-weight:900">CFA / SEM (AMOS)</div>
+            <ul>
+              <li>CFA + đánh giá mô hình đo lường</li>
+              <li>Model fit (CFI, TLI, RMSEA, SRMR)</li>
+              <li>SEM + kết luận giả thuyết</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+
+          <div class="card price">
+            <h3>Stata</h3>
+            <div class="money">600k</div>
+            <div style="color:var(--muted); font-weight:900">Phân tích Stata</div>
+            <ul>
+              <li>Hồi quy + kiểm định giả thuyết</li>
+              <li>Trung gian/điều tiết theo yêu cầu</li>
+              <li>Xuất kết quả + diễn giải ngắn</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+
+          <!-- Dịch vụ bổ sung -->
+          <div class="card price">
+            <h3>Viết KLTN / NCKH</h3>
+            <div class="money">Từ 5.000k</div>
+            <div style="color:var(--muted); font-weight:900">Viết khoá luận/ bài NCKH</div>
+            <ul>
+              <li>Chuẩn hoá đề cương, cấu trúc chương</li>
+              <li>Viết/diễn giải chương kết quả, thảo luận</li>
+              <li>Chỉnh theo góp ý GVHD</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+
+          <div class="card price">
+            <h3>Điền form tự động</h3>
+            <div class="money">Theo số mẫu</div>
+            <div style="color:var(--muted); font-weight:900">Tự động điền form</div>
+            <ul>
+              <li>Tính theo số lượng mẫu cần điền</li>
+              <li>Tuỳ loại form và mức độ lặp lại</li>
+              <li>Cam kết đúng định dạng và giảm lỗi</li>
+            </ul>
+            <a class="btn small" href="#lienhe" style="margin-top:12px">Nhận báo giá</a>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top:12px">
+          <strong>Note:</strong> Giá trên là mức tham khảo và có thể thay đổi theo từng yêu cầu (cỡ mẫu, số biến, số mô hình,
+          mức độ viết diễn giải, thời gian hoàn thành).
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <p>Một số câu hỏi phổ biến trước khi bắt đầu.</p>
+
+        <div class="faq">
+          <details class="card">
+            <summary>Cần gửi những file gì?</summary>
+            <p>Gửi file dữ liệu (SPSS .sav hoặc Excel), mô hình nghiên cứu/giả thuyết, và danh sách biến (code + câu hỏi thang đo).</p>
+          </details>
+
+          <details class="card">
+            <summary>Có chỉnh theo góp ý GVHD không?</summary>
+            <p>Có. Bạn gửi góp ý hoặc mẫu trình bày của trường để căn chỉnh câu chữ, bảng biểu và cấu trúc.</p>
+          </details>
+
+          <details class="card">
+            <summary>Có thể làm theo từng phần không?</summary>
+            <p>Có. Ví dụ làm Cronbach + EFA trước, sau đó chạy hồi quy/SEM khi bạn chốt thang đo.</p>
+          </details>
+
+          <details class="card">
+            <summary>Form liên hệ có gửi tự động không?</summary>
+            <p>Hiện form tạo sẵn nội dung để bạn copy gửi Zalo/Email. Nếu muốn gửi tự động về Google Sheet/Email, có thể tích hợp theo nền tảng bạn chọn.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>
+          <b style="color:var(--brand-900)">MasterData</b><br />
+          <span>© <span id="year"></span> • Dịch vụ xử lý data SPSS - AMOS - SmartPLS</span>
+        </div>
+        <div class="note">
+          Gợi ý: Nếu chạy quảng cáo Facebook, nên thêm nút Messenger/Zalo cố định góc dưới để tăng chuyển đổi.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================
+    // 1) Sửa thông tin liên hệ
+    // =========================
+    const CONTACT = {
+      zaloPhone: "0xxxxxxxxx",
+      email: "youremail@example.com"
+    };
+
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      setTimeout(() => el.style.display = "none", 3200);
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const zaloBtn = document.getElementById("zaloBtn");
+    const mailBtn = document.getElementById("mailBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const buildMessage = (data) => {
+      const lines = [];
+      lines.push("Xin chào MasterData, mình cần hỗ trợ dịch vụ.");
+      if (data.name) lines.push("Họ tên: " + data.name);
+      if (data.phone) lines.push("Liên hệ: " + data.phone);
+      if (data.email) lines.push("Email: " + data.email);
+      if (data.message) lines.push("Nội dung: " + data.message);
+      lines.push("Mình sẽ gửi kèm file dữ liệu và danh sách biến.");
+      return lines.join("\n");
+    };
+
+    let lastMessageText = "Xin chào MasterData, mình cần tư vấn dịch vụ.";
+
+    const setContactLinks = (text) => {
+      lastMessageText = text;
+      const body = encodeURIComponent(text);
+
+      const phone = String(CONTACT.zaloPhone || "").replace(/\s+/g, "");
+      const zaloScheme = "zalo://chat?phone=" + encodeURIComponent(phone);
+      const zaloWeb = "https://zalo.me/" + encodeURIComponent(phone);
+
+      zaloBtn.setAttribute("href", zaloScheme);
+      zaloBtn.setAttribute("data-fallback", zaloWeb);
+
+      mailBtn.href = "mailto:" + encodeURIComponent(CONTACT.email)
+        + "?subject=" + encodeURIComponent("Yêu cầu hỗ trợ MasterData")
+        + "&body=" + body;
+    };
+
+    setContactLinks(lastMessageText);
+
+    copyBtn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      try{
+        await navigator.clipboard.writeText(lastMessageText);
+        toast("Đã copy nội dung. Bạn dán vào Zalo hoặc Email để gửi đi.");
+      }catch{
+        alert(lastMessageText);
+      }
+    });
+
+    zaloBtn.addEventListener("click", () => {
+      const fallback = zaloBtn.getAttribute("data-fallback");
+      setTimeout(() => {
+        if (document.visibilityState === "visible" && fallback) {
+          window.location.href = fallback;
+        }
+      }, 600);
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      const text = buildMessage(data);
+
+      setContactLinks(text);
+
+      try{
+        await navigator.clipboard.writeText(text);
+        toast("Đã copy nội dung. Bạn có thể bấm Mở Zalo hoặc Gửi Email để gửi đi.");
+      }catch{
+        alert(text);
+      }
+    });
+
+    // ==========================================
+    // 2) Hiệu ứng: Scroll reveal
+    // ==========================================
+    const revealEls = [
+      ...document.querySelectorAll(".hero .grid > *"),
+      ...document.querySelectorAll(".section .container > *"),
+      ...document.querySelectorAll(".card.feature"),
+      ...document.querySelectorAll(".card.step"),
+      ...document.querySelectorAll(".card.price"),
+      ...document.querySelectorAll("#faq details")
+    ].filter(Boolean);
+
+    revealEls.forEach(el => el.classList.add("reveal"));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => io.observe(el));
+
+    // ==========================================
+    // 3) Highlight menu theo section
+    // ==========================================
+    const navLinks = document.querySelectorAll(".links > a[href^='#']");
+    const sections = [...navLinks]
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const navIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if(entry.isIntersecting){
+          navLinks.forEach(a => a.classList.remove("active"));
+          const active = document.querySelector(`.links > a[href="#${entry.target.id}"]`);
+          if(active) active.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0.01 });
+
+    sections.forEach(sec => navIO.observe(sec));
+
+    // ==========================================
+    // 4) Dropdown: click/touch + click outside để đóng
+    // ==========================================
+    const dropdown = document.getElementById("navDropdown");
+    const dropdownToggle = document.getElementById("dropdownToggle");
+
+    const closeDropdown = () => {
+      dropdown.classList.remove("is-open");
+      dropdownToggle.setAttribute("aria-expanded", "false");
+    };
+    const openDropdown = () => {
+      dropdown.classList.add("is-open");
+      dropdownToggle.setAttribute("aria-expanded", "true");
+    };
+    const toggleDropdown = (e) => {
+      e.preventDefault();
+      dropdown.classList.contains("is-open") ? closeDropdown() : openDropdown();
+    };
+
+    dropdownToggle.addEventListener("click", toggleDropdown);
+
+    document.addEventListener("click", (e) => {
+      if (!dropdown.contains(e.target)) closeDropdown();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDropdown();
+    });
+
+    dropdown.querySelectorAll("a[href^='#']").forEach(a => {
+      a.addEventListener("click", () => closeDropdown());
+    });
+
+    // ==========================================
+    // 5) Parallax nền nhẹ theo chuột
+    // ==========================================
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+    if (!reduceMotion && !coarsePointer) {
+      window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 12;
+        const y = (e.clientY / window.innerHeight - 0.5) * 12;
+        document.body.style.backgroundPosition = `${x}px ${y}px, ${-x}px ${-y}px, 0 0`;
+      }, { passive:true });
+    }
+  </script>
+</body>
+</html>
